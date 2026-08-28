@@ -1,0 +1,75 @@
+{
+  "district": "Krishna",
+  "state": "Andhra Pradesh",
+  "source": "prototype",
+  "description": "Synthetic weather-observation dataset for prototype testing of the Panchayat-level Weather Downscaling Engine. Station locations are loosely modelled on the approximate geographic spread of towns across Krishna District so that IDW interpolation has a realistic spatial layout to work with, but the WEATHER VALUES (temperature, rainfall, humidity, wind_speed) ARE ENTIRELY SYNTHETIC / MADE UP for this prototype. This is NOT real IMD or AWS station data and must never be presented as such.",
+  "generated_for": "PANCHAYAT-WX downscaling prototype",
+  "observations": [
+    {
+      "station_id": "KRI-SYN-01",
+      "station_name": "Vijayawada (synthetic)",
+      "latitude": 16.5062,
+      "longitude": 80.6480,
+      "temperature": 34.2,
+      "rainfall": 8.5,
+      "humidity": 62.0,
+      "wind_speed": 14.0,
+      "source": "prototype"
+    },
+    {
+      "station_id": "KRI-SYN-02",
+      "station_name": "Gudivada (synthetic)",
+      "latitude": 16.4325,
+      "longitude": 80.9970,
+      "temperature": 33.5,
+      "rainfall": 12.0,
+      "humidity": 68.0,
+      "wind_speed": 13.2,
+      "source": "prototype"
+    },
+    {
+      "station_id": "KRI-SYN-03",
+      "station_name": "Machilipatnam (synthetic)",
+      "latitude": 16.1875,
+      "longitude": 81.1389,
+      "temperature": 31.8,
+      "rainfall": 18.4,
+      "humidity": 78.0,
+      "wind_speed": 19.6,
+      "source": "prototype"
+    },
+    {
+      "station_id": "KRI-SYN-04",
+      "station_name": "Avanigadda (synthetic)",
+      "latitude": 16.0167,
+      "longitude": 80.9167,
+      "temperature": 32.1,
+      "rainfall": 15.9,
+      "humidity": 76.5,
+      "wind_speed": 20.3,
+      "source": "prototype"
+    },
+    {
+      "station_id": "KRI-SYN-05",
+      "station_name": "Nuzvid (synthetic)",
+      "latitude": 16.7889,
+      "longitude": 80.8459,
+      "temperature": 35.0,
+      "rainfall": 5.2,
+      "humidity": 55.0,
+      "wind_speed": 10.8,
+      "source": "prototype"
+    },
+    {
+      "station_id": "KRI-SYN-06",
+      "station_name": "Jaggayyapeta (synthetic)",
+      "latitude": 16.8964,
+      "longitude": 80.0999,
+      "temperature": 35.6,
+      "rainfall": 4.0,
+      "humidity": 51.0,
+      "wind_speed": 9.5,
+      "source": "prototype"
+    }
+  ]
+}

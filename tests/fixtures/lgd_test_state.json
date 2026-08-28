@@ -1,0 +1,13 @@
+{
+  "state": "Test State (fictional, for unit tests only -- not real LGD data)",
+  "source": "TEST FIXTURE -- do not treat as official data",
+  "retrieved_at": "2026-08-28",
+  "districts": {
+    "Test District": {
+      "mandals": {
+        "Test Mandal One": ["Test Panchayat Alpha", "Test Panchayat Beta"],
+        "Test Mandal Two": ["Test Panchayat Gamma"]
+      }
+    }
+  }
+}

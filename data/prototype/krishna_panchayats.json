@@ -1,0 +1,38 @@
+{
+  "district": "Krishna",
+  "state": "Andhra Pradesh",
+  "source": "synthetic_test_coordinates",
+  "description": "Approximate town-level coordinates for a handful of Krishna District Panchayats, used only to exercise the downscaling prototype end-to-end. The existing PANCHAYAT-WX project does not yet have an LGD administrative retriever wired up to supply authoritative Panchayat coordinates, so these are NOT official LGD/administrative-boundary coordinates. They are reasonable approximate locations for demonstration purposes only and must not be treated as survey-grade or administratively authoritative.",
+  "panchayats": [
+    {
+      "name": "Challapalli",
+      "latitude": 16.1167,
+      "longitude": 80.9333,
+      "coordinate_source": "synthetic_test_coordinates"
+    },
+    {
+      "name": "Avanigadda",
+      "latitude": 16.0167,
+      "longitude": 80.9167,
+      "coordinate_source": "synthetic_test_coordinates"
+    },
+    {
+      "name": "Bapulapadu",
+      "latitude": 16.3500,
+      "longitude": 81.0500,
+      "coordinate_source": "synthetic_test_coordinates"
+    },
+    {
+      "name": "Bantumilli",
+      "latitude": 16.3667,
+      "longitude": 81.3667,
+      "coordinate_source": "synthetic_test_coordinates"
+    },
+    {
+      "name": "Gannavaram",
+      "latitude": 16.5333,
+      "longitude": 80.8000,
+      "coordinate_source": "synthetic_test_coordinates"
+    }
+  ]
+}
