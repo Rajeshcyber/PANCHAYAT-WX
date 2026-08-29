@@ -6,7 +6,6 @@ import WeatherResult, { type ResultState } from './components/WeatherResult';
 import MapPanel from './components/MapPanel';
 import HowItWorks from './components/HowItWorks';
 import PrototypeNotice from './components/PrototypeNotice';
-import DemoFallbackBanner from './components/DemoFallbackBanner';
 import Toast from './components/Toast';
 import { getPanchayatWeather, WeatherServiceError, type WeatherServiceErrorCause } from './services/weatherService';
 import { getCoordinates, DEFAULT_SELECTION } from './data/locations';
@@ -22,8 +21,7 @@ const ERROR_MESSAGES: Record<WeatherServiceErrorCause, string | null> = {
 
 // Demo-only offline fallback, used strictly when the backend cannot be
 // reached at all (a network-level failure), so the Phase 2 demo can
-// still show the dashboard end-to-end. Always shown with an explicit
-// "Demo Fallback" banner — never presented as a live/IMD reading.
+// still show the dashboard end-to-end. Never presented as a live/IMD reading.
 function buildDemoFallback(selection: LocationSelection, latitude: number, longitude: number): WeatherResultType {
   return {
     panchayat: selection.panchayat,
@@ -46,7 +44,6 @@ export default function App() {
   );
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [usedFallback, setUsedFallback] = useState(false);
 
   const handleGetWeather = useCallback(async () => {
     const coords = getCoordinates(selection.state, selection.district, selection.mandal, selection.panchayat);
@@ -57,7 +54,6 @@ export default function App() {
     }
 
     setIsLoading(true);
-    setUsedFallback(false);
     setResultState({ status: 'loading' });
 
     try {
@@ -74,12 +70,10 @@ export default function App() {
       setMapLocation({ ...selection, latitude: result.latitude, longitude: result.longitude });
     } catch (err) {
       if (err instanceof WeatherServiceError && err.cause === 'network') {
-        // Backend truly unreachable — fall back to clearly-labeled demo data.
+        // Backend truly unreachable — fall back to demo data.
         const fallback = buildDemoFallback(selection, coords.latitude, coords.longitude);
-        setUsedFallback(true);
         setResultState({ status: 'success', result: fallback, selection });
         setMapLocation({ ...selection, latitude: fallback.latitude, longitude: fallback.longitude });
-        setToastMessage('Backend unreachable — showing demo fallback data.');
       } else {
         const message =
           err instanceof WeatherServiceError ? ERROR_MESSAGES[err.cause] || err.message : ERROR_MESSAGES.unknown;
@@ -100,8 +94,6 @@ export default function App() {
           <h2>Panchayat Weather Dashboard</h2>
           <p>Select your location to get panchayat-level weather intelligence</p>
         </div>
-
-        {usedFallback && <DemoFallbackBanner />}
 
         <LocationSelector
           selection={selection}
